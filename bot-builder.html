@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Design your own bot in the Botgo Bot Builder Studio: name it, pick its features and watch it appear live, then send the plan to EMRAN." />
+<meta name="author" content="EMRAN" />
+<link rel="canonical" href="https://botgo-emran-pearl.vercel.app/bot-builder.html" />
+<meta property="og:title" content="Bot Builder — Botgo EMRAN" />
+<meta property="og:description" content="Design your own bot in the Botgo Bot Builder Studio: name it, pick its features and watch it appear live, then send the plan to EMRAN." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://botgo-emran-pearl.vercel.app/bot-builder.html" />
+<meta property="og:site_name" content="Botgo EMRAN" />
+<meta property="og:image" content="https://botgo-emran-pearl.vercel.app/assets/botgo-profile.png" />
+<link rel="icon" type="image/png" href="assets/botgo-profile.png" />
+<link rel="apple-touch-icon" href="assets/botgo-profile.png" />
+<title>Bot Builder — Botgo EMRAN</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Bot Builder — Botgo EMRAN", "description": "Design your own bot in the Botgo Bot Builder Studio: name it, pick its features and watch it appear live, then send the plan to EMRAN.", "url": "https://botgo-emran-pearl.vercel.app/bot-builder.html", "isPartOf": {"@type": "WebSite", "name": "Botgo EMRAN", "url": "https://botgo-emran-pearl.vercel.app/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css" />
+<script>
+/* Restore the visitor's saved colour theme before first paint (device-local preference only). */
+try{ var savedTheme = localStorage.getItem("botgo-theme"); if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme); }catch(e){}
+</script>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div><div class="bg-blobs" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div><canvas id="starCanvas" aria-hidden="true"></canvas><a class="deck-fab" id="deckFab" href="index.html#control" aria-label="Jump to the Botgo Control Deck and control this website"><span class="fab-dot" aria-hidden="true"></span>Control this site</a><div class="aurora-mesh" aria-hidden="true"><i class="am1"></i><i class="am2"></i><i class="am3"></i></div><div class="preloader" id="preloader" aria-hidden="true">
+  <div class="pre-inner">
+    <div class="pre-bot">
+      <span class="pre-antenna"></span><span class="pre-ear l"></span><span class="pre-ear r"></span>
+      <div class="pre-head"><div class="pre-screen"><div class="pre-eyes"><span class="pre-eye"></span><span class="pre-eye"></span></div><span class="pre-mouth"></span></div></div>
+    </div>
+    <p class="pre-word">Bot<span class="go">go</span></p>
+    <div class="pre-bar"><i></i></div>
+  </div>
+</div><div class="companion-wrap" id="companionWrap">
+  <p class="companion-bubble" id="companionBubble" aria-live="polite">Hi, I am your Botgo companion. Scroll — I will travel with you.</p>
+  <button class="companion" id="companion" type="button" data-face="happy" aria-label="Botgo companion bot. Tap me for a surprise. I travel down the page as you scroll and tell you where you are.">
+    <span class="comp-antenna" aria-hidden="true"></span>
+    <span class="comp-ear l" aria-hidden="true"></span>
+    <span class="comp-ear r" aria-hidden="true"></span>
+    <span class="comp-head" aria-hidden="true"><span class="comp-screen"><span class="comp-eyes"><span class="comp-eye l"></span><span class="comp-eye r"></span></span><span class="comp-mouth"></span></span></span>
+  </button>
+</div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Botgo by EMRAN — home">
+      <span class="brand-mark"><img class="profile-img" src="assets/botgo-profile.png" alt="Botgo profile" width="640" height="640" loading="lazy" decoding="async"></span>
+      <span><span class="word">Bot<span class="go">go</span><span class="word-spark" aria-hidden="true">✦</span></span><small>Bots · Websites · Automation</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="bot-services.html#bots">Bot Services</a>
+      <a href="websites.html#websites">Websites</a>
+      <a href="service-finder.html#finder">Service Finder</a>
+      <a class="active" aria-current="page" href="bot-builder.html#builder">Bot Builder</a>
+      <a href="playground.html#playground">Playground</a>
+      <a href="work.html#work">Work</a>
+      <a href="seo.html#seo">SEO</a>
+      <a href="faq.html#faq">FAQ</a>
+    </nav>
+    <div class="theme-wrap">
+      <button class="theme-btn" id="themeBtn" aria-label="Change Colour" aria-haspopup="true" aria-expanded="false" aria-controls="themePanel">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-.8-.6-1.3-.6-2.1 0-.9.7-1.6 1.7-1.6H17a4 4 0 0 0 4-4c0-4.4-4-7.5-9-7.5z"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="11" cy="6.8" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg>
+        <span>Change Colour</span>
+      </button>
+      <div class="theme-panel glass" id="themePanel" hidden role="group" aria-label="Choose a site colour theme">
+        <p class="tp-title">Site colour</p>
+        <p class="tp-sub">Recolours the whole page instantly — and remembers your pick on this device.</p>
+        <button class="tp-opt" data-theme-set="midnight" aria-pressed="false"><span class="tp-dot" style="background:linear-gradient(135deg,#4da3ff,#8b7cf6)"></span>Midnight Blue<span class="tp-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+        <button class="tp-opt" data-theme-set="neon-pink" aria-pressed="false"><span class="tp-dot" style="background:linear-gradient(135deg,#f472b6,#e879f9)"></span>Neon Pink<span class="tp-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+        <button class="tp-opt" data-theme-set="lime" aria-pressed="false"><span class="tp-dot" style="background:linear-gradient(135deg,#a3e635,#2dd4bf)"></span>Lime Glow<span class="tp-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+        <button class="tp-opt" data-theme-set="ocean" aria-pressed="false"><span class="tp-dot" style="background:linear-gradient(135deg,#38bdf8,#22d3ee)"></span>Ocean Blue<span class="tp-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+        <button class="tp-opt" data-theme-set="purple" aria-pressed="false"><span class="tp-dot" style="background:linear-gradient(135deg,#a78bfa,#818cf8)"></span>Royal Purple<span class="tp-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+        <button class="tp-opt" data-theme-set="sunset" aria-pressed="false"><span class="tp-dot" style="background:linear-gradient(135deg,#fbbf24,#fb923c)"></span>Sunset Amber<span class="tp-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+      </div>
+    </div>
+    <a class="btn btn-primary btn-sm nav-cta" href="index.html#contact">Start a Project</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="index.html#dna">Bot DNA Lab</a>
+    <a href="index.html#askai">Ask Botgo AI — A to Z</a>
+    <a href="index.html#universe">Botgo Universe</a>
+    <a href="index.html#game">Catch the Commands Game</a>
+    <a href="index.html#city">Botgo City</a>
+    <a href="index.html#journey">Journey Map</a>
+    <a href="bot-services.html#bots">Bot Services</a>
+    <a href="websites.html#websites">Website Development</a>
+    <a href="websites.html#more-services">More Services</a>
+    <a href="service-finder.html#finder">Service Finder</a>
+    <a class="active" aria-current="page" href="bot-builder.html#builder">Bot Builder Studio</a>
+    <a href="index.html#control">Control Deck</a>
+    <a href="playground.html#demo">Live Demo</a>
+    <a href="playground.html#playground">Command Playground</a>
+    <a href="playground.html#howworks">How the Bot Works</a>
+    <a href="work.html#howmade">How a Bot Is Made</a>
+    <a href="index.html#why">Why Choose Botgo</a>
+    <a href="work.html#work">Work</a>
+    <a href="seo.html#seo">SEO by EMRAN</a>
+    <a href="faq.html#faq">FAQ</a>
+    <a href="index.html#contact">Start a Project</a>
+  </div>
+</header>
+<main id="top">
+<div class="page-bar"><div class="wrap"><div class="page-bar-in"><p class="page-crumb"><a href="index.html">Botgo EMRAN</a><span class="sep" aria-hidden="true">/</span><b>Bot Builder</b></p><span class="page-count">Page 5 of 9</span><nav class="page-bar-links" aria-label="Page navigation"><a href="service-finder.html">&larr; Service Finder</a><a href="playground.html">Playground &rarr;</a></nav></div></div></div>
+<section id="builder" class="builder">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag">New · Bot Builder Studio</span>
+        <h2>Design your bot. Watch it appear live.</h2>
+        <p>Pick a platform, name your bot and switch on the features you want. The live phone preview rebuilds itself instantly — then copy the finished plan and open the Botgo WhatsApp channel in one tap.</p>
+      </div>
+
+      <div class="builder-shell reveal">
+        <div>
+          <div class="preset-row" role="group" aria-label="One tap bot presets">
+            <button class="preset-btn" type="button" data-preset="cake">✦ Cake shop preset</button>
+            <button class="preset-btn" type="button" data-preset="store">✦ Online store preset</button>
+            <button class="preset-btn" type="button" data-preset="group">✦ Group admin preset</button>
+          </div>
+
+          <div class="build-step">
+            <div class="build-step-head"><span class="n">1</span><b>Where will it live?</b><span>platform</span></div>
+            <div class="pick-row" role="group" aria-label="Choose a platform">
+              <button class="pick-btn active" type="button" data-build-platform="WhatsApp" data-prefix="." aria-pressed="true">WhatsApp</button>
+              <button class="pick-btn" type="button" data-build-platform="Telegram" data-prefix="/" aria-pressed="false">Telegram</button>
+              <button class="pick-btn" type="button" data-build-platform="Discord" data-prefix="/" aria-pressed="false">Discord</button>
+              <button class="pick-btn" type="button" data-build-platform="Website + Bot" data-prefix="." aria-pressed="false">Website + Bot</button>
+            </div>
+          </div>
+
+          <div class="build-step">
+            <div class="build-step-head"><span class="n">2</span><b>Who is it for?</b><span>business type</span></div>
+            <div class="pick-row" role="group" aria-label="Choose a business type">
+              <button class="pick-btn active" type="button" data-build-type="online shop" aria-pressed="true">Online Shop</button>
+              <button class="pick-btn" type="button" data-build-type="cake and food business" aria-pressed="false">Cake &amp; Food</button>
+              <button class="pick-btn" type="button" data-build-type="community group" aria-pressed="false">Community Group</button>
+              <button class="pick-btn" type="button" data-build-type="service business" aria-pressed="false">Services</button>
+              <button class="pick-btn" type="button" data-build-type="creator brand" aria-pressed="false">Creator</button>
+            </div>
+          </div>
+
+          <div class="build-step">
+            <div class="build-step-head"><span class="n">3</span><b>Name your bot</b><span>it updates live</span></div>
+            <input class="bot-name-input" id="builderName" type="text" value="My Shop Bot" maxlength="32" autocomplete="off" aria-label="Name your bot" />
+          </div>
+
+          <div class="build-step">
+            <div class="build-step-head"><span class="n">4</span><b>Switch on features</b><span>tap to add or remove</span></div>
+            <div class="feat-grid" role="group" aria-label="Choose bot features">
+              <button class="feat-btn active" type="button" data-feature="menu" data-cmd="menu" data-label="Smart Menu" aria-pressed="true"><span class="ft"><b>Smart Menu</b><small>Guided commands customers tap through</small></span><span class="sw" aria-hidden="true"></span></button>
+              <button class="feat-btn active" type="button" data-feature="order" data-cmd="order" data-label="Order Taking" aria-pressed="true"><span class="ft"><b>Order Taking</b><small>Catalog, cart and order confirmation</small></span><span class="sw" aria-hidden="true"></span></button>
+              <button class="feat-btn active" type="button" data-feature="ai" data-cmd="ai" data-label="AI Smart Replies" aria-pressed="true"><span class="ft"><b>AI Smart Replies</b><small>Answers questions like a person, 24/7</small></span><span class="sw" aria-hidden="true"></span></button>
+              <button class="feat-btn" type="button" data-feature="guard" data-cmd="antilink" data-label="Group Guard" aria-pressed="false"><span class="ft"><b>Group Guard</b><small>Anti-link, welcome and admin controls</small></span><span class="sw" aria-hidden="true"></span></button>
+              <button class="feat-btn" type="button" data-feature="booking" data-cmd="book" data-label="Booking" aria-pressed="false"><span class="ft"><b>Booking</b><small>Appointments and reservations in chat</small></span><span class="sw" aria-hidden="true"></span></button>
+              <button class="feat-btn" type="button" data-feature="broadcast" data-cmd="broadcast" data-label="Broadcast" aria-pressed="false"><span class="ft"><b>Broadcast</b><small>Offers and updates to your whole list</small></span><span class="sw" aria-hidden="true"></span></button>
+              <button class="feat-btn" type="button" data-feature="payment" data-cmd="pay" data-label="Payment Flow" aria-pressed="false"><span class="ft"><b>Payment Flow</b><small>Payment steps and proof collection</small></span><span class="sw" aria-hidden="true"></span></button>
+              <button class="feat-btn" type="button" data-feature="website" data-cmd="website" data-label="Website + SEO" aria-pressed="false"><span class="ft"><b>Website + SEO</b><small>A matching site Google can rank</small></span><span class="sw" aria-hidden="true"></span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="builder-preview">
+          <div class="phone builder-phone" aria-label="Live preview of the bot you are designing">
+            <div class="phone-bar">
+              <span class="avatar-wrap">
+                <span class="phone-avatar demo-avatar" id="builderAvatar" aria-hidden="true">MS</span>
+                <span class="online-dot" aria-hidden="true"></span>
+              </span>
+              <div><b id="builderTitle">My Shop Bot</b><span id="builderSub">WhatsApp · online · your design</span></div>
+            </div>
+            <div class="phone-body builder-body" id="builderBody"></div>
+          </div>
+
+          <div class="power-box">
+            <div class="power-head"><b id="builderScope">Growth bot</b><span id="builderCount">3 of 8 features</span></div>
+            <div class="power-track" aria-hidden="true"><div class="power-fill" id="builderPower"></div></div>
+            <p class="builder-summary" id="builderSummary" aria-live="polite"></p>
+            <div class="builder-actions">
+              <a class="btn btn-primary" id="builderSend" href="https://whatsapp.com/channel/0029VbDtxORElagmyazewN0E" target="_blank" rel="noopener">Copy Plan + Open WhatsApp Channel</a>
+              <button class="btn btn-ghost" id="builderCopy" type="button">Copy My Plan</button>
+            </div>
+            <p class="builder-note">This is a live design preview on this page. EMRAN builds the real bot around your exact plan — quote confirmed before any work starts.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<nav class="page-nav" aria-label="All pages"><div class="wrap"><div class="page-nav-grid"><a href="index.html">Home</a><a href="bot-services.html">Bot Services</a><a href="websites.html">Websites</a><a href="service-finder.html">Service Finder</a><a href="bot-builder.html" class="active" aria-current="page">Bot Builder</a><a href="playground.html">Playground</a><a href="work.html">Work</a><a href="seo.html">SEO</a><a href="faq.html">FAQ</a></div><div class="page-nav-arrows"><a href="service-finder.html">&larr; Previous: Service Finder</a><a href="playground.html">Next: Playground &rarr;</a></div></div></nav>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" aria-label="Botgo by EMRAN — home">
+          <span class="brand-mark"><img class="profile-img" src="assets/botgo-profile.png" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span><span class="word">Bot<span class="go">go</span><span class="word-spark" aria-hidden="true">✦</span></span></span>
+        </a>
+        <p>Custom bots and website development, built in Sylhet, Bangladesh and delivered to clients worldwide.</p>
+      </div>
+      <div>
+        <h4>Bot Services</h4>
+        <ul>
+          <li><a href="bot-builder.html#builder">Bot Builder Studio</a></li>
+          <li><a href="bot-services.html#bots">WhatsApp Bots</a></li>
+          <li><a href="bot-services.html#bots">Telegram Bots</a></li>
+          <li><a href="bot-services.html#bots">AI Chatbots</a></li>
+          <li><a href="bot-services.html#bots">Discord Bots</a></li>
+          <li><a href="bot-services.html#bots">Messenger &amp; Instagram Bots</a></li>
+          <li><a href="bot-services.html#bots">E-commerce &amp; Order Bots</a></li>
+          <li><a href="bot-services.html#bots">Business Automation Bots</a></li>
+          <li><a href="bot-services.html#bots">Custom Bots</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Website Services</h4>
+        <ul>
+          <li><a href="websites.html#websites">Business Websites</a></li>
+          <li><a href="websites.html#websites">E-commerce Websites</a></li>
+          <li><a href="websites.html#websites">Portfolio &amp; Brand Sites</a></li>
+          <li><a href="websites.html#websites">Landing Pages</a></li>
+          <li><a href="websites.html#websites">Web Apps &amp; Dashboards</a></li>
+          <li><a href="websites.html#websites">Redesign, Speed &amp; SEO</a></li>
+          <li><a href="websites.html#more-services">More Services</a></li>
+          <li><a href="websites.html#more-services">Maintenance &amp; Support</a></li>
+          <li><a href="seo.html#seo">SEO Services by EMRAN</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://whatsapp.com/channel/0029VbDtxORElagmyazewN0E" target="_blank" rel="noopener">WhatsApp Channel</a></li>
+          <li><a href="https://t.me/nusu1x3md2imran4bot" target="_blank" rel="noopener">Telegram Bot</a></li>
+          <li><a href="https://ariyanbot-nexus-bot.netlify.app/" target="_blank" rel="noopener">NEXUS Bot Website</a></li>
+          <li><a href="https://whatsapp.com/channel/0029VbDtxORElagmyazewN0E" target="_blank" rel="noopener">Order on WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Botgo EMRAN. All rights reserved.</span>
+      <span>Botgo EMRAN — created and run by EMRAN · Bots · Websites · SEO — built to order.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://botgo-emran-pearl.vercel.app/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://botgo-emran-pearl.vercel.app/</loc></url>
+  <url><loc>https://botgo-emran-pearl.vercel.app/bot-services.html</loc></url>
+  <url><loc>https://botgo-emran-pearl.vercel.app/websites.html</loc></url>
+  <url><loc>https://botgo-emran-pearl.vercel.app/service-finder.html</loc></url>
+  <url><loc>https://botgo-emran-pearl.vercel.app/bot-builder.html</loc></url>
+  <url><loc>https://botgo-emran-pearl.vercel.app/playground.html</loc></url>
+  <url><loc>https://botgo-emran-pearl.vercel.app/work.html</loc></url>
+  <url><loc>https://botgo-emran-pearl.vercel.app/seo.html</loc></url>
+  <url><loc>https://botgo-emran-pearl.vercel.app/faq.html</loc></url>
 </urlset>

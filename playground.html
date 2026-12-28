@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Try Botgo bot commands live in the Playground: WhatsApp, Telegram and Discord demos you can type into right in your browser." />
+<meta name="author" content="EMRAN" />
+<link rel="canonical" href="https://botgo-emran-pearl.vercel.app/playground.html" />
+<meta property="og:title" content="Playground — Botgo EMRAN" />
+<meta property="og:description" content="Try Botgo bot commands live in the Playground: WhatsApp, Telegram and Discord demos you can type into right in your browser." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://botgo-emran-pearl.vercel.app/playground.html" />
+<meta property="og:site_name" content="Botgo EMRAN" />
+<meta property="og:image" content="https://botgo-emran-pearl.vercel.app/assets/botgo-profile.png" />
+<link rel="icon" type="image/png" href="assets/botgo-profile.png" />
+<link rel="apple-touch-icon" href="assets/botgo-profile.png" />
+<title>Playground — Botgo EMRAN</title>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Playground — Botgo EMRAN", "description": "Try Botgo bot commands live in the Playground: WhatsApp, Telegram and Discord demos you can type into right in your browser.", "url": "https://botgo-emran-pearl.vercel.app/playground.html", "isPartOf": {"@type": "WebSite", "name": "Botgo EMRAN", "url": "https://botgo-emran-pearl.vercel.app/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css" />
+<script>
+/* Restore the visitor's saved colour theme before first paint (device-local preference only). */
+try{ var savedTheme = localStorage.getItem("botgo-theme"); if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme); }catch(e){}
+</script>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div><div class="bg-blobs" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div><canvas id="starCanvas" aria-hidden="true"></canvas><a class="deck-fab" id="deckFab" href="index.html#control" aria-label="Jump to the Botgo Control Deck and control this website"><span class="fab-dot" aria-hidden="true"></span>Control this site</a><div class="aurora-mesh" aria-hidden="true"><i class="am1"></i><i class="am2"></i><i class="am3"></i></div><div class="preloader" id="preloader" aria-hidden="true">
+  <div class="pre-inner">
+    <div class="pre-bot">
+      <span class="pre-antenna"></span><span class="pre-ear l"></span><span class="pre-ear r"></span>
+      <div class="pre-head"><div class="pre-screen"><div class="pre-eyes"><span class="pre-eye"></span><span class="pre-eye"></span></div><span class="pre-mouth"></span></div></div>
+    </div>
+    <p class="pre-word">Bot<span class="go">go</span></p>
+    <div class="pre-bar"><i></i></div>
+  </div>
+</div><div class="companion-wrap" id="companionWrap">
+  <p class="companion-bubble" id="companionBubble" aria-live="polite">Hi, I am your Botgo companion. Scroll — I will travel with you.</p>
+  <button class="companion" id="companion" type="button" data-face="happy" aria-label="Botgo companion bot. Tap me for a surprise. I travel down the page as you scroll and tell you where you are.">
+    <span class="comp-antenna" aria-hidden="true"></span>
+    <span class="comp-ear l" aria-hidden="true"></span>
+    <span class="comp-ear r" aria-hidden="true"></span>
+    <span class="comp-head" aria-hidden="true"><span class="comp-screen"><span class="comp-eyes"><span class="comp-eye l"></span><span class="comp-eye r"></span></span><span class="comp-mouth"></span></span></span>
+  </button>
+</div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html" aria-label="Botgo by EMRAN — home">
+      <span class="brand-mark"><img class="profile-img" src="assets/botgo-profile.png" alt="Botgo profile" width="640" height="640" loading="lazy" decoding="async"></span>
+      <span><span class="word">Bot<span class="go">go</span><span class="word-spark" aria-hidden="true">✦</span></span><small>Bots · Websites · Automation</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="bot-services.html#bots">Bot Services</a>
+      <a href="websites.html#websites">Websites</a>
+      <a href="service-finder.html#finder">Service Finder</a>
+      <a href="bot-builder.html#builder">Bot Builder</a>
+      <a class="active" aria-current="page" href="playground.html#playground">Playground</a>
+      <a href="work.html#work">Work</a>
+      <a href="seo.html#seo">SEO</a>
+      <a href="faq.html#faq">FAQ</a>
+    </nav>
+    <div class="theme-wrap">
+      <button class="theme-btn" id="themeBtn" aria-label="Change Colour" aria-haspopup="true" aria-expanded="false" aria-controls="themePanel">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-.8-.6-1.3-.6-2.1 0-.9.7-1.6 1.7-1.6H17a4 4 0 0 0 4-4c0-4.4-4-7.5-9-7.5z"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="11" cy="6.8" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8" r="1.2" fill="currentColor" stroke="none"/></svg>
+        <span>Change Colour</span>
+      </button>
+      <div class="theme-panel glass" id="themePanel" hidden role="group" aria-label="Choose a site colour theme">
+        <p class="tp-title">Site colour</p>
+        <p class="tp-sub">Recolours the whole page instantly — and remembers your pick on this device.</p>
+        <button class="tp-opt" data-theme-set="midnight" aria-pressed="false"><span class="tp-dot" style="background:linear-gradient(135deg,#4da3ff,#8b7cf6)"></span>Midnight Blue<span class="tp-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+        <button class="tp-opt" data-theme-set="neon-pink" aria-pressed="false"><span class="tp-dot" style="background:linear-gradient(135deg,#f472b6,#e879f9)"></span>Neon Pink<span class="tp-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+        <button class="tp-opt" data-theme-set="lime" aria-pressed="false"><span class="tp-dot" style="background:linear-gradient(135deg,#a3e635,#2dd4bf)"></span>Lime Glow<span class="tp-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+        <button class="tp-opt" data-theme-set="ocean" aria-pressed="false"><span class="tp-dot" style="background:linear-gradient(135deg,#38bdf8,#22d3ee)"></span>Ocean Blue<span class="tp-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+        <button class="tp-opt" data-theme-set="purple" aria-pressed="false"><span class="tp-dot" style="background:linear-gradient(135deg,#a78bfa,#818cf8)"></span>Royal Purple<span class="tp-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+        <button class="tp-opt" data-theme-set="sunset" aria-pressed="false"><span class="tp-dot" style="background:linear-gradient(135deg,#fbbf24,#fb923c)"></span>Sunset Amber<span class="tp-check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>
+      </div>
+    </div>
+    <a class="btn btn-primary btn-sm nav-cta" href="index.html#contact">Start a Project</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="index.html#dna">Bot DNA Lab</a>
+    <a href="index.html#askai">Ask Botgo AI — A to Z</a>
+    <a href="index.html#universe">Botgo Universe</a>
+    <a href="index.html#game">Catch the Commands Game</a>
+    <a href="index.html#city">Botgo City</a>
+    <a href="index.html#journey">Journey Map</a>
+    <a href="bot-services.html#bots">Bot Services</a>
+    <a href="websites.html#websites">Website Development</a>
+    <a href="websites.html#more-services">More Services</a>
+    <a href="service-finder.html#finder">Service Finder</a>
+    <a href="bot-builder.html#builder">Bot Builder Studio</a>
+    <a href="index.html#control">Control Deck</a>
+    <a href="playground.html#demo">Live Demo</a>
+    <a class="active" aria-current="page" href="playground.html#playground">Command Playground</a>
+    <a href="playground.html#howworks">How the Bot Works</a>
+    <a href="work.html#howmade">How a Bot Is Made</a>
+    <a href="index.html#why">Why Choose Botgo</a>
+    <a href="work.html#work">Work</a>
+    <a href="seo.html#seo">SEO by EMRAN</a>
+    <a href="faq.html#faq">FAQ</a>
+    <a href="index.html#contact">Start a Project</a>
+  </div>
+</header>
+<main id="top">
+<div class="page-bar"><div class="wrap"><div class="page-bar-in"><p class="page-crumb"><a href="index.html">Botgo EMRAN</a><span class="sep" aria-hidden="true">/</span><b>Playground</b></p><span class="page-count">Page 6 of 9</span><nav class="page-bar-links" aria-label="Page navigation"><a href="bot-builder.html">&larr; Bot Builder</a><a href="work.html">Work &rarr;</a></nav></div></div></div>
+<section id="demo">
+    <div class="wrap demo-grid">
+      <div class="reveal">
+        <span class="tag">Try it</span>
+        <h2 style="font-size:clamp(28px,4.4vw,42px);margin-bottom:14px">See how a bot replies.</h2>
+        <p style="color:var(--ink-2);font-size:18px">This is a small sample of a bot conversation. Tap a message below the chat and watch the bot answer — your real bot would be built around your own business, products and answers.</p>
+        <div class="demo-points">
+          <div class="demo-point">
+            <span class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><b>Replies in seconds, day or night</b><p>Customers get answers instantly — even outside your working hours.</p></div>
+          </div>
+          <div class="demo-point">
+            <span class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+            <div><b>Menus guide the conversation</b><p>Buttons and commands walk each visitor to the right answer or order.</p></div>
+          </div>
+          <div class="demo-point">
+            <span class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <div><b>Handover when it matters</b><p>Anything the bot cannot handle comes straight to you, with the chat history.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="phone demo-chat reveal">
+        <div class="phone-bar">
+          <span class="avatar-wrap">
+            <span class="phone-avatar demo-avatar"><img class="profile-img" src="assets/botgo-profile.png" alt="Botgo Demo Bot profile" width="640" height="640" loading="lazy" decoding="async">
+            </span>
+            <span class="online-dot" aria-hidden="true"></span>
+          </span>
+          <div><b>Botgo Demo Bot</b><span>online · sample conversation</span></div>
+        </div>
+        <div class="phone-body demo-body" id="demoBody">
+          <div class="bubble bot">Hello. I am the Botgo demo bot. Type <b>menu</b> in the box below — or tap the Menu chip — and watch my full WhatsApp-style menu appear.<span class="time">now</span></div>
+        </div>
+        <div class="chips" id="demoChips">
+          <button class="chip chip-menu" data-ask="menucmd">✦ Menu</button>
+          <button class="chip" data-ask="menu">Show me a bot menu</button>
+          <button class="chip" data-ask="order">Can you take orders?</button>
+          <button class="chip" data-ask="price">How much does a bot cost?</button>
+          <button class="chip" data-ask="website">I need a website too</button>
+        </div>
+        <form class="demo-input" id="demoForm">
+          <input id="demoInput" type="text" placeholder="Type menu and hit send…" autocomplete="off" maxlength="120" aria-label="Type a message to the Botgo demo bot" />
+          <button class="send-btn" type="submit" aria-label="Send message">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+<section id="playground">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag">Command playground</span>
+        <h2>Try every command live.</h2>
+        <p>Three platforms, three live demos — pick one above. <b>WhatsApp</b> is the full experience: your <b>You</b> self chat plus a living group with welcome, goodbye, anti-link, admin events and status, where every command can be typed. <b>Telegram</b> shows slash commands, inline buttons and group guarding. <b>Discord</b> shows slash commands, announcements and automod inside a server. <b>Honest note:</b> these are live demos on this website, not real accounts — the replies are simulated so you can check exactly how each platform's bot behaves before you order.</p>
+      </div>
+      <div class="pg-tabs reveal" role="tablist" aria-label="Choose a platform demo">
+        <button class="pg-tab active" role="tab" aria-selected="true" data-pg-tab="whatsapp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.8c.5 2.3 2.9 4.7 5.2 5.2l1-1.5 2.5 1.2c-.3 1.3-1.2 2-2.5 1.8-3.9-.6-7.4-4.1-8-8-.2-1.3.5-2.2 1.8-2.5L10.2 8 9 9.8z" fill="currentColor" stroke="none"/></svg>
+          <span>WhatsApp</span>
+        </button>
+        <button class="pg-tab" role="tab" aria-selected="false" data-pg-tab="telegram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+          <span>Telegram</span>
+        </button>
+        <button class="pg-tab" role="tab" aria-selected="false" data-pg-tab="discord">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="16.2" cy="11.3" r=".4" fill="currentColor"/><circle cx="18.3" cy="13.8" r=".4" fill="currentColor"/></svg>
+          <span>Discord</span>
+        </button>
+      </div>
+      <div class="pg-view" id="pgViewWA">
+      <div class="pg-grid">
+        <div class="pg-panel glass reveal">
+          <div class="pg-head">
+            <span class="pg-av" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 15.5v-4.2" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="7.8" r="3.6" fill="#fff"/><rect x="10" y="15" width="28" height="23" rx="8.5" stroke="#fff" stroke-width="3"/><rect x="4.6" y="24" width="4.4" height="9" rx="2.2" fill="#fff"/><rect x="39" y="24" width="4.4" height="9" rx="2.2" fill="#fff"/><circle cx="20.2" cy="26.4" r="2.5" fill="#fff"/><circle cx="27.8" cy="26.4" r="2.5" fill="#fff"/><path d="M19.5 33q4.5 3 9 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <div><b>You</b><span class="sub">self chat · bot commands</span></div>
+            <span class="pg-live">Live demo</span>
+          </div>
+          <div class="pg-body" id="pgYouBody" aria-live="polite"></div>
+          <div class="chips" id="pgYouChips">
+            <button class="chip" data-send=".menu">.menu</button>
+            <button class="chip" data-send=".ping">.ping</button>
+            <button class="chip" data-send=".alive">.alive</button>
+            <button class="chip" data-send=".bot what can you build for my shop?">.bot</button>
+            <button class="chip" data-send=".play perfect ed sheeran">.play</button>
+            <button class="chip" data-send=".sticker">.sticker</button>
+            <button class="chip" data-send=".weather sylhet">.weather</button>
+            <button class="chip" data-send=".price">.price</button>
+            <button class="chip" data-send=".order">.order</button>
+            <button class="chip" data-send=".owner">.owner</button>
+            <button class="chip" data-send=".help">.help</button>
+          </div>
+          <form class="demo-input" id="pgYouForm">
+            <input id="pgYouInput" type="text" placeholder="Type a command — try .menu" autocomplete="off" maxlength="140" aria-label="Type a command to the playground bot" />
+            <button class="send-btn" type="submit" aria-label="Send command">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+            </button>
+          </form>
+        </div>
+        <div class="pg-panel glass reveal">
+          <div class="pg-head pg-head-btn" id="pgGrpHead" role="button" tabindex="0" aria-label="Open group info for Botgo Test Group" title="Tap for group info">
+            <span class="pg-av gc" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="8.5" cy="19" r="4.2" fill="#fff" opacity=".55"/><path d="M1.8 37.5c.7-4.6 3.1-7 6.7-7s6 2.4 6.7 7Z" fill="#fff" opacity=".55"/><circle cx="39.5" cy="19" r="4.2" fill="#fff" opacity=".55"/><path d="M32.8 37.5c.7-4.6 3.1-7 6.7-7s6 2.4 6.7 7Z" fill="#fff" opacity=".55"/><path d="M24 13.6v-3.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="8.2" r="1.9" fill="#fff"/><rect x="13.5" y="13.2" width="21" height="17" rx="6" fill="#fff"/><rect x="10.6" y="19.6" width="3" height="6.2" rx="1.5" fill="#fff"/><rect x="34.4" y="19.6" width="3" height="6.2" rx="1.5" fill="#fff"/><circle cx="20.6" cy="20.8" r="1.9" fill="var(--accent)"/><circle cx="27.4" cy="20.8" r="1.9" fill="var(--accent)"/><path d="M20.8 25.4q3.2 2 6.4 0" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg></span>
+            <div><b>Botgo Test Group</b><span class="sub" id="pgMembers">7 members</span></div>
+            <span class="pg-live">Auto play</span>
+          </div>
+          <div id="pgChatView">
+            <div class="pg-status-strip">
+              <button class="pg-status-btn" id="pgStatusBtn" aria-label="View the Botgo Bot status">
+                <span class="pg-status-ring" id="pgStatusRing"><span class="pg-status-face"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 15.5v-4.2" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="7.8" r="3.6" fill="#fff"/><rect x="10" y="15" width="28" height="23" rx="8.5" stroke="#fff" stroke-width="3"/><rect x="4.6" y="24" width="4.4" height="9" rx="2.2" fill="#fff"/><rect x="39" y="24" width="4.4" height="9" rx="2.2" fill="#fff"/><circle cx="20.2" cy="26.4" r="2.5" fill="#fff"/><circle cx="27.8" cy="26.4" r="2.5" fill="#fff"/><path d="M19.5 33q4.5 3 9 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span></span>
+                <span class="pg-status-meta"><b>Botgo Bot · status</b><span id="pgStatusLabel">No status yet — type .gstatus in the group</span></span>
+              </button>
+            </div>
+            <div class="pg-body" id="pgGrpBody" aria-live="polite"></div>
+            <div class="pg-triggers" id="pgTriggers">
+              <button class="chip" data-scene="join">Add Member</button>
+              <button class="chip" data-scene="link">Send a Link</button>
+              <button class="chip" data-scene="tagall">Tag All</button>
+              <button class="chip" data-scene="gcstatus">GC Status</button>
+              <button class="chip" data-scene="leave">Member Leaves</button>
+            </div>
+            <form class="demo-input" id="pgGrpForm">
+              <input id="pgGrpInput" type="text" placeholder="Type in the group — try .tagall" autocomplete="off" maxlength="140" aria-label="Type a message or command in the demo group" />
+              <button class="send-btn" type="submit" aria-label="Send to the group">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+              </button>
+            </form>
+            <p class="pg-note">Every command works right here in the group — .promote, .kick, .gcstatus, all of it. Tap the group name above for group info and member roles.</p>
+          </div>
+          <div class="pg-infoview" id="pgInfoView" hidden>
+            <div class="pg-info-top">
+              <button class="pg-back" id="pgInfoBack" aria-label="Back to the group chat">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+              </button>
+              <span>Group info</span>
+            </div>
+            <div class="pg-info-hero">
+              <span class="pg-av gc big" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="8.5" cy="19" r="4.2" fill="#fff" opacity=".55"/><path d="M1.8 37.5c.7-4.6 3.1-7 6.7-7s6 2.4 6.7 7Z" fill="#fff" opacity=".55"/><circle cx="39.5" cy="19" r="4.2" fill="#fff" opacity=".55"/><path d="M32.8 37.5c.7-4.6 3.1-7 6.7-7s6 2.4 6.7 7Z" fill="#fff" opacity=".55"/><path d="M24 13.6v-3.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="8.2" r="1.9" fill="#fff"/><rect x="13.5" y="13.2" width="21" height="17" rx="6" fill="#fff"/><rect x="10.6" y="19.6" width="3" height="6.2" rx="1.5" fill="#fff"/><rect x="34.4" y="19.6" width="3" height="6.2" rx="1.5" fill="#fff"/><circle cx="20.6" cy="20.8" r="1.9" fill="var(--accent)"/><circle cx="27.4" cy="20.8" r="1.9" fill="var(--accent)"/><path d="M20.8 25.4q3.2 2 6.4 0" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg></span>
+              <b>Botgo Test Group</b>
+              <span class="pg-info-count" id="pgInfoCount">Group · 7 members</span>
+              <p>A living demo group guarded by Botgo Bot — welcomes, anti-link, admin tools and status posts, exactly as a real Botgo group runs.</p>
+            </div>
+            <div class="pg-members" id="pgMembersList"></div>
+            <p class="pg-note" style="padding-bottom:16px">Roles change live — promote, demote, add or kick a member in the chat and watch this list update.</p>
+          </div>
+          <div class="pg-status-viewer" id="pgStatusViewer" hidden role="dialog" aria-label="Botgo Bot status viewer">
+            <div class="pg-sv-bar"><span class="pg-sv-fill"></span></div>
+            <div class="pg-sv-top">
+              <span class="pg-av" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 15.5v-4.2" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="7.8" r="3.6" fill="#fff"/><rect x="10" y="15" width="28" height="23" rx="8.5" stroke="#fff" stroke-width="3"/><rect x="4.6" y="24" width="4.4" height="9" rx="2.2" fill="#fff"/><rect x="39" y="24" width="4.4" height="9" rx="2.2" fill="#fff"/><circle cx="20.2" cy="26.4" r="2.5" fill="#fff"/><circle cx="27.8" cy="26.4" r="2.5" fill="#fff"/><path d="M19.5 33q4.5 3 9 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+              <div><b>Botgo Bot</b><span id="pgSvTime">today</span></div>
+              <button class="pg-sv-close" id="pgSvClose" aria-label="Close status">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <div class="pg-sv-content">
+              <div class="pg-sv-card">
+                <span class="pg-av gc big" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="8.5" cy="19" r="4.2" fill="#fff" opacity=".55"/><path d="M1.8 37.5c.7-4.6 3.1-7 6.7-7s6 2.4 6.7 7Z" fill="#fff" opacity=".55"/><circle cx="39.5" cy="19" r="4.2" fill="#fff" opacity=".55"/><path d="M32.8 37.5c.7-4.6 3.1-7 6.7-7s6 2.4 6.7 7Z" fill="#fff" opacity=".55"/><path d="M24 13.6v-3.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="8.2" r="1.9" fill="#fff"/><rect x="13.5" y="13.2" width="21" height="17" rx="6" fill="#fff"/><rect x="10.6" y="19.6" width="3" height="6.2" rx="1.5" fill="#fff"/><rect x="34.4" y="19.6" width="3" height="6.2" rx="1.5" fill="#fff"/><circle cx="20.6" cy="20.8" r="1.9" fill="var(--accent)"/><circle cx="27.4" cy="20.8" r="1.9" fill="var(--accent)"/><path d="M20.8 25.4q3.2 2 6.4 0" stroke="var(--accent)" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg></span>
+                <span class="pg-sv-kicker">Botgo GC Status</span>
+                <b id="pgSvGroup">Botgo Test Group</b>
+                <p id="pgSvText">No status yet — type .gstatus or .gcstatus in the group and watch this space light up.</p>
+              </div>
+            </div>
+            <p class="pg-sv-foot">Posted from the demo group on this page · just like a real WhatsApp status</p>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="pg-view" id="pgViewTG" hidden>
+        <div class="pg-panel glass tg-panel reveal in">
+          <div class="pg-head">
+            <span class="pg-av" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 15.5v-4.2" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="7.8" r="3.6" fill="#fff"/><rect x="10" y="15" width="28" height="23" rx="8.5" stroke="#fff" stroke-width="3"/><rect x="4.6" y="24" width="4.4" height="9" rx="2.2" fill="#fff"/><rect x="39" y="24" width="4.4" height="9" rx="2.2" fill="#fff"/><circle cx="20.2" cy="26.4" r="2.5" fill="#fff"/><circle cx="27.8" cy="26.4" r="2.5" fill="#fff"/><path d="M19.5 33q4.5 3 9 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <div><b>Botgo Bot</b><span class="sub">Telegram bot · online</span></div>
+            <span class="pg-live">Live demo</span>
+          </div>
+          <div class="tg-body" id="tgBody" aria-live="polite"></div>
+          <div class="chips" id="tgChips">
+            <button class="chip" data-tgsend="/start">/start</button>
+            <button class="chip" data-tgsend="/menu">/menu</button>
+            <button class="chip" data-tgsend="/ping">/ping</button>
+            <button class="chip" data-tgsend="/help">/help</button>
+            <button class="chip" data-tgscene="join">👋 Member joins group</button>
+            <button class="chip" data-tgscene="spam">🔗 Spam link in group</button>
+          </div>
+          <form class="demo-input" id="tgForm">
+            <input id="tgInput" type="text" placeholder="Message Botgo Bot — try /menu" autocomplete="off" maxlength="140" aria-label="Type a command to the Telegram demo bot" />
+            <button class="send-btn" type="submit" aria-label="Send to the Telegram demo bot">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+            </button>
+          </form>
+          <p class="pg-note">A website demo of the Telegram bot — slash commands, inline buttons and group guarding, simulated on this page only.</p>
+        </div>
+      </div>
+      <div class="pg-view" id="pgViewDC" hidden>
+        <div class="dc-panel reveal in">
+          <div class="dc-layout">
+            <div class="dc-rail" aria-hidden="true">
+              <div class="dc-server"><span class="dc-srv-av"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 15.5v-4.2" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="7.8" r="3.6" fill="#fff"/><rect x="10" y="15" width="28" height="23" rx="8.5" stroke="#fff" stroke-width="3"/><rect x="4.6" y="24" width="4.4" height="9" rx="2.2" fill="#fff"/><rect x="39" y="24" width="4.4" height="9" rx="2.2" fill="#fff"/><circle cx="20.2" cy="26.4" r="2.5" fill="#fff"/><circle cx="27.8" cy="26.4" r="2.5" fill="#fff"/><path d="M19.5 33q4.5 3 9 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="dc-srv-name">Botgo HQ</span></div>
+              <div class="dc-cat">Text channels</div>
+              <div class="dc-chan on"><span>#</span>general</div>
+              <div class="dc-chan"><span>#</span>welcome</div>
+              <div class="dc-chan"><span>#</span>announcements</div>
+              <div class="dc-cat">Support</div>
+              <div class="dc-chan"><span>#</span>bot-commands</div>
+            </div>
+            <div class="dc-main">
+              <div class="dc-top"><span class="hash">#</span> general <span class="dc-topic">Botgo lives here · slash commands on</span></div>
+              <div class="dc-body" id="dcBody" aria-live="polite"></div>
+              <div class="dc-chips" id="dcChips">
+                <button class="chip" data-dcsend="/menu">/menu</button>
+                <button class="chip" data-dcsend="/ping">/ping</button>
+                <button class="chip" data-dcsend="/announce">/announce</button>
+                <button class="chip" data-dcsend="/moderate">/moderate</button>
+                <button class="chip" data-dcscene="join">👋 Member joins</button>
+              </div>
+              <form class="dc-input" id="dcForm">
+                <input id="dcInput" type="text" placeholder="Message #general — try /menu" autocomplete="off" maxlength="140" aria-label="Type a command in the Discord demo" />
+                <button class="send-btn" type="submit" aria-label="Send to the Discord demo">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+          <p class="dc-note">A website demo of the Discord bot — slash commands, announcements and automod inside a server, simulated on this page only.</p>
+        </div>
+      </div>
+      <div class="connect-block reveal">
+        <p class="connect-lead">Follow the builds, try the real Telegram bot, or order your own:</p>
+        <div class="connect-strip">
+          <a class="btn btn-ghost connect-btn" href="https://whatsapp.com/channel/0029VbDtxORElagmyazewN0E" target="_blank" rel="noopener"><span class="cb-ic wa"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></span>Join WhatsApp Channel</a>
+          <a class="btn btn-ghost connect-btn" href="https://t.me/nusu1x3md2imran4bot" target="_blank" rel="noopener"><span class="cb-ic tg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></span>Open Telegram Bot</a>
+          <a class="btn btn-primary connect-btn" href="https://whatsapp.com/channel/0029VbDtxORElagmyazewN0E" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.1.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+<section id="allbots" style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag">All bots in action</span>
+        <h2>Telegram and Discord, live in front of you.</h2>
+        <p>The WhatsApp playground above is not the whole story. Here are the Telegram bot and the Discord bot doing their real jobs — each story plays on its own when you scroll to it, and every command works if you type it. <b>Honest note:</b> these are live demos on this website with simulated replies, so you can check exactly how each bot behaves before you order.</p>
+      </div>
+      <div class="aba-grid">
+        <div class="pg-panel glass aba-panel reveal">
+          <div class="pg-head">
+            <span class="pg-av" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 15.5v-4.2" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="7.8" r="3.6" fill="#fff"/><rect x="10" y="15" width="28" height="23" rx="8.5" stroke="#fff" stroke-width="3"/><rect x="4.6" y="24" width="4.4" height="9" rx="2.2" fill="#fff"/><rect x="39" y="24" width="4.4" height="9" rx="2.2" fill="#fff"/><circle cx="20.2" cy="26.4" r="2.5" fill="#fff"/><circle cx="27.8" cy="26.4" r="2.5" fill="#fff"/><path d="M19.5 33q4.5 3 9 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            <div><b>Botgo Bot · Telegram</b><span class="sub">private chat + Botgo Fans group</span></div>
+            <span class="pg-live">Auto play</span>
+          </div>
+          <div class="tg-body" id="abaTgBody" aria-live="polite"></div>
+          <div class="chips" id="abaTgChips">
+            <button class="chip" data-abatg="/start">/start</button>
+            <button class="chip" data-abatg="/menu">/menu</button>
+            <button class="chip" data-abatg="/ping">/ping</button>
+            <button class="chip" data-abatg="/help">/help</button>
+          </div>
+          <form class="demo-input" id="abaTgForm">
+            <input id="abaTgInput" type="text" placeholder="Message Botgo Bot — try /menu" autocomplete="off" maxlength="140" aria-label="Type a command to the Telegram demo bot" />
+            <button class="send-btn" type="submit" aria-label="Send to the Telegram demo bot">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+            </button>
+          </form>
+          <p class="pg-note">A website demo of the Telegram bot — slash commands, inline buttons, group guarding and broadcasts, simulated on this page only.</p>
+        </div>
+        <div class="dc-panel aba-panel reveal">
+          <div class="dc-layout">
+            <div class="dc-rail" aria-hidden="true">
+              <div class="dc-server"><span class="dc-srv-av"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 15.5v-4.2" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="7.8" r="3.6" fill="#fff"/><rect x="10" y="15" width="28" height="23" rx="8.5" stroke="#fff" stroke-width="3"/><rect x="4.6" y="24" width="4.4" height="9" rx="2.2" fill="#fff"/><rect x="39" y="24" width="4.4" height="9" rx="2.2" fill="#fff"/><circle cx="20.2" cy="26.4" r="2.5" fill="#fff"/><circle cx="27.8" cy="26.4" r="2.5" fill="#fff"/><path d="M19.5 33q4.5 3 9 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span><span class="dc-srv-name">Botgo HQ</span></div>
+              <div class="dc-cat">Text channels</div>
+              <div class="dc-chan on"><span>#</span>general</div>
+              <div class="dc-chan"><span>#</span>welcome</div>
+              <div class="dc-chan"><span>#</span>announcements</div>
+              <div class="dc-cat">Support</div>
+              <div class="dc-chan"><span>#</span>bot-commands</div>
+            </div>
+            <div class="dc-main">
+              <div class="dc-top"><span class="hash">#</span> general <span class="dc-topic">Botgo lives here · slash commands on</span></div>
+              <div class="dc-body" id="abaDcBody" aria-live="polite"></div>
+              <div class="dc-chips" id="abaDcChips">
+                <button class="chip" data-abadc="/menu">/menu</button>
+                <button class="chip" data-abadc="/ping">/ping</button>
+                <button class="chip" data-abadc="/announce">/announce</button>
+                <button class="chip" data-abadc="/moderate">/moderate</button>
+              </div>
+              <form class="dc-input" id="abaDcForm">
+                <input id="abaDcInput" type="text" placeholder="Message #general — try /menu" autocomplete="off" maxlength="140" aria-label="Type a command in the Discord demo" />
+                <button class="send-btn" type="submit" aria-label="Send to the Discord demo">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+                </button>
+              </form>
+            </div>
+          </div>
+          <p class="dc-note">A website demo of the Discord bot — slash commands, embed cards, announcements and automod, simulated on this page only.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+<section id="howworks" style="padding-top:10px">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag">How the bot works</span>
+        <h2>One message in. Answer back in seconds.</h2>
+        <p>Every Botgo bot runs the same simple loop on every platform — WhatsApp, Telegram, Discord, Messenger, Instagram and AI chatbots alike. Your message travels from your phone to the bot on its server and straight back again, and that little round trip is why replies feel instant everywhere.</p>
+      </div>
+      <div class="hw-flow glass reveal" role="img" aria-label="Flow diagram: a command leaves your phone, travels to the Botgo bot, runs on a server that stays online 24/7, and the reply travels back to your phone in seconds">
+        <div class="hw-node">
+          <span class="hw-ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+          <b>Your Phone</b>
+          <span>WhatsApp, Telegram, Discord and more — you just type a command</span>
+        </div>
+        <div class="hw-link" aria-hidden="true"><span class="hw-link-label">your command</span><i></i></div>
+        <div class="hw-node">
+          <span class="hw-ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1" fill="currentColor"/><circle cx="9" cy="14" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="14" r="1" fill="currentColor" stroke="none"/><path d="M9.5 17.5h5"/></svg></span>
+          <b>Botgo Bot</b>
+          <span>Reads the command and does the work</span>
+          <div class="hw-widgets" aria-hidden="true">
+            <span class="hw-widget"><i style="width:34%"></i><i style="width:52%"></i><i style="width:26%"></i></span>
+            <span class="hw-widget"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+            <span class="hw-widget"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span>
+          </div>
+        </div>
+        <div class="hw-link" aria-hidden="true"><span class="hw-link-label">runs it</span><i></i></div>
+        <div class="hw-node">
+          <span class="hw-ic"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>
+          <b>Server · 24/7</b>
+          <span>Hosted and always online — even while you sleep</span>
+        </div>
+      </div>
+      <div class="hw-return reveal" aria-hidden="true">
+        <span>The reply rides back</span>
+        <div class="hw-link rev"><i></i></div>
+        <span>usually in a second or two</span>
+      </div>
+      <div class="hw-cards" style="margin-top:22px">
+        <article class="card hw-card reveal">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M15.5 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <h3>WhatsApp</h3>
+          <div class="hw-mini">
+            <span class="row"><span class="dotb"></span><span><b>Where:</b> groups, your private “You” self chat and customer chats</span></span>
+            <span class="row"><span class="dotb"></span><span><b>You send:</b> .menu, .tagall — or a plain question</span></span>
+            <span class="row"><span class="dotb"></span><span><b>Bot does:</b> welcomes members, deletes spam links, posts group status and takes orders</span></span>
+          </div>
+        </article>
+        <article class="card hw-card reveal">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></span>
+          <h3>Telegram</h3>
+          <div class="hw-mini">
+            <span class="row"><span class="dotb"></span><span><b>Where:</b> private chats, groups and channels</span></span>
+            <span class="row"><span class="dotb"></span><span><b>You send:</b> /start — or just tap the inline buttons</span></span>
+            <span class="row"><span class="dotb"></span><span><b>Bot does:</b> opens menus, welcomes new members, guards the group and posts to your channel</span></span>
+          </div>
+        </article>
+        <article class="card hw-card reveal">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M8 10.5v4M6 12.5h4"/><circle cx="16.2" cy="11.3" r=".4" fill="currentColor"/><circle cx="18.3" cy="13.8" r=".4" fill="currentColor"/></svg></span>
+          <h3>Discord</h3>
+          <div class="hw-mini">
+            <span class="row"><span class="dotb"></span><span><b>Where:</b> servers and channels like #general and #welcome</span></span>
+            <span class="row"><span class="dotb"></span><span><b>You send:</b> slash commands like /menu and /announce</span></span>
+            <span class="row"><span class="dotb"></span><span><b>Bot does:</b> moderates the chat, removes bad links, welcomes joiners and posts announcements</span></span>
+          </div>
+        </article>
+        <article class="card hw-card reveal">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+          <h3>Messenger &amp; Instagram</h3>
+          <div class="hw-mini">
+            <span class="row"><span class="dotb"></span><span><b>Where:</b> your Facebook Page inbox and Instagram DMs</span></span>
+            <span class="row"><span class="dotb"></span><span><b>You send:</b> a normal message — or tap “Get started”</span></span>
+            <span class="row"><span class="dotb"></span><span><b>Bot does:</b> answers FAQs, shows products and prices, and takes orders while you sleep</span></span>
+          </div>
+        </article>
+        <article class="card hw-card reveal">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3z"/><path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg></span>
+          <h3>AI Chatbots</h3>
+          <div class="hw-mini">
+            <span class="row"><span class="dotb"></span><span><b>Where:</b> your website, WhatsApp and any chat window</span></span>
+            <span class="row"><span class="dotb"></span><span><b>You send:</b> plain questions, in normal words</span></span>
+            <span class="row"><span class="dotb"></span><span><b>Bot does:</b> answers from your own business info — hours, prices, delivery — 24/7</span></span>
+          </div>
+        </article>
+        <article class="card hw-card reveal">
+          <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg></span>
+          <h3>Custom &amp; Order Bots</h3>
+          <div class="hw-mini">
+            <span class="row"><span class="dotb"></span><span><b>Where:</b> wherever your work happens — shops, bookings, teams</span></span>
+            <span class="row"><span class="dotb"></span><span><b>You send:</b> orders, bookings and updates, step by step</span></span>
+            <span class="row"><span class="dotb"></span><span><b>Bot does:</b> collects every detail in order and notifies you the moment it lands</span></span>
+          </div>
+        </article>
+      </div>
+            <div class="hw-fast glass reveal">
+        <div class="hw-fast-item">
+          <span class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+          <div><b>Answers in seconds</b><p>Commands reply almost instantly — no app to open, no page to load, no waiting.</p></div>
+        </div>
+        <div class="hw-fast-item">
+          <span class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>
+          <div><b>Menus ready-made</b><p>One .menu shows everything, and customers tap commands instead of typing paragraphs.</p></div>
+        </div>
+        <div class="hw-fast-item">
+          <span class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span>
+          <div><b>Group tools act instantly</b><p>The moment a spam link lands, it is gone — as long as the bot is a group admin.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+<nav class="page-nav" aria-label="All pages"><div class="wrap"><div class="page-nav-grid"><a href="index.html">Home</a><a href="bot-services.html">Bot Services</a><a href="websites.html">Websites</a><a href="service-finder.html">Service Finder</a><a href="bot-builder.html">Bot Builder</a><a href="playground.html" class="active" aria-current="page">Playground</a><a href="work.html">Work</a><a href="seo.html">SEO</a><a href="faq.html">FAQ</a></div><div class="page-nav-arrows"><a href="bot-builder.html">&larr; Previous: Bot Builder</a><a href="work.html">Next: Work &rarr;</a></div></div></nav>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="index.html" aria-label="Botgo by EMRAN — home">
+          <span class="brand-mark"><img class="profile-img" src="assets/botgo-profile.png" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span><span class="word">Bot<span class="go">go</span><span class="word-spark" aria-hidden="true">✦</span></span></span>
+        </a>
+        <p>Custom bots and website development, built in Sylhet, Bangladesh and delivered to clients worldwide.</p>
+      </div>
+      <div>
+        <h4>Bot Services</h4>
+        <ul>
+          <li><a href="bot-builder.html#builder">Bot Builder Studio</a></li>
+          <li><a href="bot-services.html#bots">WhatsApp Bots</a></li>
+          <li><a href="bot-services.html#bots">Telegram Bots</a></li>
+          <li><a href="bot-services.html#bots">AI Chatbots</a></li>
+          <li><a href="bot-services.html#bots">Discord Bots</a></li>
+          <li><a href="bot-services.html#bots">Messenger &amp; Instagram Bots</a></li>
+          <li><a href="bot-services.html#bots">E-commerce &amp; Order Bots</a></li>
+          <li><a href="bot-services.html#bots">Business Automation Bots</a></li>
+          <li><a href="bot-services.html#bots">Custom Bots</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Website Services</h4>
+        <ul>
+          <li><a href="websites.html#websites">Business Websites</a></li>
+          <li><a href="websites.html#websites">E-commerce Websites</a></li>
+          <li><a href="websites.html#websites">Portfolio &amp; Brand Sites</a></li>
+          <li><a href="websites.html#websites">Landing Pages</a></li>
+          <li><a href="websites.html#websites">Web Apps &amp; Dashboards</a></li>
+          <li><a href="websites.html#websites">Redesign, Speed &amp; SEO</a></li>
+          <li><a href="websites.html#more-services">More Services</a></li>
+          <li><a href="websites.html#more-services">Maintenance &amp; Support</a></li>
+          <li><a href="seo.html#seo">SEO Services by EMRAN</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://whatsapp.com/channel/0029VbDtxORElagmyazewN0E" target="_blank" rel="noopener">WhatsApp Channel</a></li>
+          <li><a href="https://t.me/nusu1x3md2imran4bot" target="_blank" rel="noopener">Telegram Bot</a></li>
+          <li><a href="https://ariyanbot-nexus-bot.netlify.app/" target="_blank" rel="noopener">NEXUS Bot Website</a></li>
+          <li><a href="https://whatsapp.com/channel/0029VbDtxORElagmyazewN0E" target="_blank" rel="noopener">Order on WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>© 2026 Botgo EMRAN. All rights reserved.</span>
+      <span>Botgo EMRAN — created and run by EMRAN · Bots · Websites · SEO — built to order.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
